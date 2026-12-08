@@ -1,0 +1,50 @@
+/* Paleta FFLCH (mesma do delpo / laravel-usp-theme skin fflch) sobre o laravel-comet-theme */
+:root {
+  --fflch-azul: #273e74;
+  --fflch-azul-escuro: #1c2d55;
+  --fflch-azul-claro: #e8ecf5;
+}
+
+body { color: #212529; }
+main.container-fluid { background-color: #ffffff; }
+
+h2, .h3-lista { color: var(--fflch-azul); }
+.row-header-lista { background-color: var(--fflch-azul); }
+
+a, .list-group-item-action, .page-link { color: var(--fflch-azul); }
+a:hover, .list-group-item-action:hover, .page-link:hover { color: var(--fflch-azul-escuro); }
+
+/* Cabeçalho (logo FFLCH + nome do sistema + logo USP, como no delpo) */
+.cis-header { color: var(--fflch-azul); }
+.cis-header a { color: var(--fflch-azul); font-weight: normal; }
+.cis-header a:hover { color: var(--fflch-azul); font-style: normal; }
+.cis-logos { display: flex; align-items: center; padding: 1.25rem 0; text-align: left; }
+.cis-logo-fflch img { height: 52px; width: auto; display: block; }
+.cis-nomes { display: flex; flex-direction: column; margin-left: .6rem; font-family: "Arial Narrow", Arial, sans-serif; }
+.cis-unidade { font-size: .95rem; line-height: 1.2; }
+.cis-sistema { font-size: 2rem; line-height: 1.05; }
+.cis-logo-usp { margin-left: auto; }
+.cis-logo-usp img { height: 34px; width: auto; display: block; }
+@media (max-width: 767.98px) {
+  .cis-logo-fflch img { height: 38px; }
+  .cis-unidade { font-size: .7rem; }
+  .cis-sistema { font-size: 1.3rem; }
+  .cis-logo-usp { display: none; }
+}
+
+/* Barra de menu e rodapé: azul FFLCH no lugar do laranja */
+.bg-orange { background-color: var(--fflch-azul); color: #fff; }
+nav.navbar a.nav-link { color: #fff; }
+nav.navbar ul li a:hover { color: #fff; background: var(--fflch-azul-escuro); font-style: normal; }
+.page-footer .bg-orange { padding: 1rem 0; }
+.page-footer a { color: #fff; font-weight: normal; }
+
+.page-item.active .page-link { background-color: var(--fflch-azul); border-color: var(--fflch-azul); color: #fff; }
+
+/* Botões voltam ao padrão do Bootstrap (como no delpo) */
+.btn-success, .btn-success:hover { color: #fff; }
+.btn-success:hover { background-color: #218838; }
+
+.lista-palavras th { background-color: var(--fflch-azul); }
+.tbl-striped tr:nth-child(even), .ocrr:nth-child(4n+1) { background-color: var(--fflch-azul-claro); }
+.cis-header .btn-link { color: var(--fflch-azul); }

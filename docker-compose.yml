@@ -1,0 +1,84 @@
+services:
+  cis:
+    build: .
+    image: cis:latest
+    container_name: cis
+    ports:
+      - "8000:80"
+    depends_on:
+      - mariadb
+    networks:
+      - cis-network
+    volumes:
+      - ./:/var/www/html
+    environment:
+      HOME: /tmp
+    user: "${UID:-1000}:${GID:-1000}"
+
+  mariadb:
+    image: mariadb:11
+    container_name: cis_mariadb
+    restart: always
+    environment:
+      MYSQL_DATABASE: cis
+      MYSQL_USER: cis
+      MYSQL_PASSWORD: cis
+      MYSQL_ROOT_PASSWORD: cis
+    volumes:
+      - mariadb_data:/var/lib/mysql
+    networks:
+      - cis-network
+
+  phpmyadmin:
+    image: phpmyadmin:latest
+    container_name: cis_phpmyadmin
+    restart: always
+    depends_on:
+      - mariadb
+    ports:
+      - "8081:80"
+    environment:
+      PMA_HOST: mariadb
+      PMA_PORT: 3306
+      PMA_USER: root
+      PMA_PASSWORD: cis
+    networks:
+      - cis-network
+      
+  selenium:
+    image: selenium/standalone-chrome
+    container_name: cis_selenium
+    ports:
+      - "7900:7900"
+    networks:
+      - cis-network
+    shm_size: 2gb
+
+  # No /etc/hosts do seu computador colocar a linha `127.0.0.1 auth.local` 
+  # particularidades do protocolo oAuth1 usado na USP
+  senhaunica-faker:
+    image: uspdev/senhaunica-faker
+    container_name: cis_senhaunica-faker
+    ports:
+      - "3141:3141"
+    environment:
+          - APP_URL=http://auth.local:3141
+    networks:
+      cis-network:
+        aliases:
+          - auth.local
+
+  mailpit:
+    image: axllent/mailpit:latest
+    container_name: cis_mailpit
+    ports:
+      - "1025:1025"   # SMTP
+      - "8025:8025"   # Interface Web
+    networks:
+      - cis-network
+
+networks:
+  cis-network:
+
+volumes:
+  mariadb_data:
